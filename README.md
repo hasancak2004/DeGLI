@@ -1,3 +1,9 @@
-dosya olusturdum.
+## **25.05.2026**  
+Klasor olusturuldu.  
+GCC Layer ve Genel Algoritmalar Hakkindaki PDF'i ekledim.  
+Algoritmalar hakkinda biraz daha arastirma yapip .md olarak ekleyebilirim.
 
-GCC Layer ve Genel Algoritmalar Hakkindaki PDF'i buraya aktariyorum.
+**Gruptaki Gorev Dagilimi**  
+Makaleyi kavrama (in progress).  
+Sample'lanmis Sigmoid'in LUT'a aktarlirak sigmoidden kacilmasi mumkun mu? (henuz baslamadim).
+
