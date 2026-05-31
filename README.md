@@ -5,5 +5,5 @@ Algoritmalar hakkinda biraz daha arastirma yapip .md olarak ekleyebilirim.
 
 **Gruptaki Gorev Dagilimi**  
 Makaleyi kavrama (in progress).  
-Sample'lanmis Sigmoid'in LUT'a aktarlirak sigmoidden kacilmasi mumkun mu? (henuz baslamadim).
+Sample'lanmis Sigmoid'in LUT'a aktarlirak sigmoidden kacilmasi mumkun mu? (arastirmaya basladim).
 
