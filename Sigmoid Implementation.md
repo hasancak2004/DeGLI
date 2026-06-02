@@ -1,1 +1,2 @@
-##Kullanılan Yontemler
+## Kullanılan Yöntemler
+
