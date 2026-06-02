@@ -26,11 +26,30 @@ f(x) = \begin{cases}
 \end{cases}
 $$
 
-   0 RAM ve DSP maliyeti.
-   
+<ins>**Artıları:**</ins>  
+   0 RAM ve DSP maliyeti.  
+  <ins>**Eksileri:**</ins>  
    Phase Reconstruction için fazla basit ve yetersiz.
    ### 2) Simetrik Look-Up Table(LUT)
-   Sigmoid fonksiyonu (0,0.5) noktasına göre simetrik olduğu için sadece pozitifi taraf için bir LUT yapılabilir.
-   *(f(-x) = 1 - f(x))*
-   ### 3) Lineer İnterpolasyonlu LUT (Hibrid)
+   Sigmoid fonksiyonu (0,0.5) noktasına göre simetriktir, sadece pozitif taraf için bir bir LUT yeterlidir.     
+   ***(f(-x) = 1 - f(x))***  
+Uygulama Adımları:  
+**I)** x'in MSB'ine bakılarak işaret belirlenir.  
+**II)** Eğer x negatif ise 2's complement ile pozitife çevrilir |x|.  
+**III)** Ayrık şekilde girilmiş sigmoid değerlerini içeren Block RAM'den |x|'in bitlerinin karşılık geldiği adresteki değer bulunur.  
+**IV)** x pozitif ise BRAM'den gelen değer direkt iletilir; negatif ise 1'den çıkarılarak iletilir.  
+
+<ins>**Artıları:**</ins>  
+1 adet BRAM ve 1 adet çıkarıcı, gecikme BRAM okuma hızına bağlı genellikle 1-2 cc.
+
+<ins>**Eksileri:**</ins>  
+eğer x örneklenen sigmoid değerlere karşılık gelmesi gerekir.
+   
+   ### 3) Lineer İnterpolasyonlu LUT (Hibrid)  
+   Sigmoid'in belirli değerleri örneklenir. Girilen x değerin örneklenen 2 komşuya uzaklığına göre ağırlıkları hesaplanır ve buna göre çıktı verilir.  
+   Uygulama Adımları:   
+   **I)** Simetrik LUT'un ilk adımları uygulanır.
+   **II)** x ortadan ikiye bölünür, ilk kısımdaki yüksek değerli bitler tablodaki ayrık konumlara karşılık gelir.
+   **III)** ikinci kısımdaki düşük değerli artan(residual) bitler ise birim  interpolasyon adım faktörünü (dx) verir.
+   **IV)** ikili bellek okumasi . . . 
    
