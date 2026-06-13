@@ -7,3 +7,5 @@ Algoritmalar hakkinda biraz daha arastirma yapip .md olarak ekleyebilirim.
 Makaleyi kavrama (in progress).  
 Sample'lanmis Sigmoid'in LUT'a aktarlirak sigmoidden kacilmasi mumkun mu? (arastirmaya basladim).
 
+## **13.06.2026**  
+Can'ın araştırmasını okudum. Onu da göz önünde bulundurarak devam ediyorum.
