@@ -73,6 +73,7 @@ eğer x örneklenen sigmoid değerlere karşılık gelmesi gerekir.
    ### 3) Lineer İnterpolasyonlu LUT (Hibrid)  
    Sigmoid'in belirli değerleri örneklenir. Girilen x değerin örneklenen 2 komşuya uzaklığına göre ağırlıkları hesaplanır ve buna göre çıktı verilir.  
 
+   interpolasyon formulü: 
    
    Uygulama Adımları:   
    **I)** Simetrik LUT'un ilk adımları uygulanır.   
@@ -82,4 +83,6 @@ eğer x örneklenen sigmoid değerlere karşılık gelmesi gerekir.
    **V)** interpolasyon denklemi uygulanır.
    **VI)** çıkışın işareti düzeltilir, f(-x) = 1 - f(x).
 
+<ins>**Artıları:**</ins>  
+<ins>**Eksileri:**</ins>  
 
