@@ -96,7 +96,7 @@ Giriş bit genişliği arttıkça satır sayısı üssel olarak katlanır ve BRA
 
 <ins>**Artıları:**</ins>  
 4096 satırlık bir tablo yerine sadece 16 veya 32 satırlık minik bir tablo yeterlidir.  
-Kuantizasyon hatasını düşürür.
+Kuantizasyon hatasını düşürür.  
 <ins>**Eksileri:**</ins>     
 Her bir nöron/hesaplama hattı için fazladan 1 adet DSP (çarpıcı blok) ve ekstradan toplama/çıkarma logic kapıları harcar.   
 Bellekten iki değer oku, çıkar, DSP ile çarp ve topla işlemleri tek bir clock cycle'a sığmayacağı için araya register'lar konulmalıdır. Bu da pipeline derinliğini (gecikmeyi) 3-4 clock cycle'a çıkarır   
