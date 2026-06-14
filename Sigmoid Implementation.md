@@ -55,25 +55,36 @@ $$
    0 RAM ve DSP maliyeti.  
   <ins>**Eksileri:**</ins>  
    Bizim kullancağımız kapı fonksiyonları için çok yetersiz.
+   
    ### 2) Simetrik Look-Up Table(LUT)
    Sigmoid fonksiyonu (0,0.5) noktasına göre simetriktir, sadece pozitif taraf için bir bir LUT yeterlidir.     
    ***(f(-x) = 1 - f(x))***  
 Uygulama Adımları:  
 **I)** x'in MSB'ine bakılarak işaret belirlenir.  
 **II)** Eğer x negatif ise 2's complement ile pozitife çevrilir |x|.  
-**III)** Ayrık şekilde girilmiş sigmoid değerlerini içeren Block RAM'den |x|'in bitlerinin karşılık geldiği adresteki değer bulunur.  
-**IV)** x pozitif ise BRAM'den gelen değer direkt iletilir; negatif ise 1'den çıkarılarak iletilir.  
+**III)** Ayrık şekilde girilmiş sigmoid değerlerini içeren Block RAM'den |x|'in bitlerinin karşılık geldiği adresteki değer bulunur.     
+**IV)** Eğer |x| tabloda yoksa karar verilen yuvarlama yöntemine göre alt veya üst komşuya yuvarlanır.
+**V)** x pozitif ise BRAM'den gelen değer direkt iletilir; negatif ise 1'den çıkarılarak iletilir.  
+ 
 
 <ins>**Artıları:**</ins>  
+Yüksek doğruluk.
 1 adet BRAM ve 1 adet çıkarıcı, gecikme BRAM okuma hızına bağlı genellikle 1-2 cc.
 
 <ins>**Eksileri:**</ins>  
-eğer x örneklenen sigmoid değerlere karşılık gelmesi gerekir.
+Sigmoidin tüm değerlerinin yarısının LUT'ta tutulması gerekir, bu da BRAM yükü oluşturur(2048 satır).
+Giriş bit genişliği arttıkça satır sayısı üssel olarak katlanır ve BRAM tüketimi çok fazla artar.
    
    ### 3) Lineer İnterpolasyonlu LUT (Hibrid)  
-   Sigmoid'in belirli değerleri örneklenir. Girilen x değerin örneklenen 2 komşuya uzaklığına göre ağırlıkları hesaplanır ve buna göre çıktı verilir.  
+   Sigmoid'in belirli değerleri örneklenir. Girilen x değerinin örneklenen 2 komşuya uzaklığına göre ağırlıkları hesaplanır ve buna göre çıktı verilir.  
 
-   interpolasyon formulü: 
+   Genel Doğrusal İnterpolasyon: 
+   
+   $$ \sigma(x) \approx \sigma(x_1)+(x - x_1) \cdot \frac{\sigma(x_2)-\sigma(x_1)}{x_2-x_1} $$
+
+   Paydanın 1 Olduğu Durum / Sadeleşmiş Hali:
+
+   $$\sigma(x) \approx \sigma(x_1) + \Delta x \cdot (\sigma(x_2) - \sigma(x_1))$$
    
    Uygulama Adımları:   
    **I)** Simetrik LUT'un ilk adımları uygulanır.   
@@ -84,5 +95,24 @@ eğer x örneklenen sigmoid değerlere karşılık gelmesi gerekir.
    **VI)** çıkışın işareti düzeltilir, f(-x) = 1 - f(x).
 
 <ins>**Artıları:**</ins>  
-<ins>**Eksileri:**</ins>  
+4096 satırlık bir tablo yerine sadece 16 veya 32 satırlık minik bir tablo yeterlidir.  
+Kuantizasyon hatasını düşürür.
+<ins>**Eksileri:**</ins>     
+Her bir nöron/hesaplama hattı için fazladan 1 adet DSP (çarpıcı blok) ve ekstradan toplama/çıkarma logic kapıları harcar.   
+Bellekten iki değer oku, çıkar, DSP ile çarp ve topla işlemleri tek bir clock cycle'a sığmayacağı için araya register'lar konulmalıdır. Bu da pipeline derinliğini (gecikmeyi) 3-4 clock cycle'a çıkarır   
 
+### E) Değerlendirme Parametreleri
+BRAM
+İşlem Yükü
+Gecikme
+Hata Oranı
+Çoklu kullanım(Farklı katmanlarda birden çok bulunan nöronlar unutulmamalıdır. DeGLI metodunda bu nöronlar aynı anda çalıştığı zaman hesaplanan tüketim ve donanım parametreleri katlanacaktır.)
+
+### F)Sonuç
+PESQ (algılanan ses kalitesi) ve STOI (anlaşılabilirlik) gibi parametreler sigmoidin hassaslığına bağlı. Bu sebeble 16 Q8.8 tabanında (-8,8) aralığı 4096 parçaya bölünecek şekilde değer alınabilir. $$\text{LSB} \approx 0.00390625 $$
+2021 makalesinde bahsedilen DeGLI modeli 360K parametreye sahip.Bizim gerçeklediğimiz model de benzer değerlere sahip olur ve bellekte(BRAM'de) yer kalırsa direkt Simetrik LUT yapmak en mantıklı çözüm. Basit işlemler gerektiriyor, bu sayede hem cc olarak gecikmeye yol açmıyor hem de kaynak tüketimi sınırlı.
+
+Eğer sınırlı bellek söz konusu ise interpolasyonlu LUT kullanılabilir, belleği çok meşgul etmiyor ancak biraz işlem yükü var bu sebele de Simetrik LUT'a göre daha fazla gecikmeye de sebep oluyor.
+
+### Literatür Taraması
+*eklenecek
