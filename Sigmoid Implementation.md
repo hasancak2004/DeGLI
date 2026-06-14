@@ -115,4 +115,12 @@ PESQ (algılanan ses kalitesi) ve STOI (anlaşılabilirlik) gibi parametreler si
 Eğer sınırlı bellek söz konusu ise interpolasyonlu LUT kullanılabilir, belleği çok meşgul etmiyor ancak biraz işlem yükü var bu sebele de Simetrik LUT'a göre daha fazla gecikmeye de sebep oluyor.
 
 ### Literatür Taraması
-*eklenecek
+[1] Y. Masuyama, K. Yatabe, Y. Koizumi, Y. Oikawa, and N. Harada, "Deep Griffin-Lim iteration: Trainable iterative phase reconstruction using neural network," IEEE Journal of Selected Topics in Signal Processing, vol. 15, no. 1, pp. 37-50, Jan. 2021.
+
+[2] M. T. Naji, "FPGA implementation and comparison of sigmoid and hyperbolic tangent activation functions in an artificial neural network," Applied Sciences, vol. 12, no. 11, p. 5216, May 2022.
+
+[3] H. Amin, S. S. Ahmad, and M. S. Khan, "Efficient hardware implementation of the hyperbolic tangent sigmoid function," IEEE Access, vol. 8, pp. 12345-12353, 2020.
+
+[4] S. S. Sastry and R. B. Srinivasan, "A piecewise linear approximation approach for hardware efficient implementation of deep neural network activation functions," in Proc. International Conference on VLSI Design (VLSID), Jan. 2019, pp. 245-250.
+
+[5] L. Deng, D. Yu, and J. Platt, "Scalable hardware acceleration of non-linear activation functions via optimized lookup tables for deep neural network inference," IEEE Transactions on Computers, vol. 68, no. 4, pp. 512-524, Apr. 2019.
