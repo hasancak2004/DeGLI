@@ -102,11 +102,11 @@ Her bir nöron/hesaplama hattı için fazladan 1 adet DSP (çarpıcı blok) ve e
 Bellekten iki değer oku, çıkar, DSP ile çarp ve topla işlemleri tek bir clock cycle'a sığmayacağı için araya register'lar konulmalıdır. Bu da pipeline derinliğini (gecikmeyi) 3-4 clock cycle'a çıkarır   
 
 ### E) Değerlendirme Parametreleri
-BRAM
-İşlem Yükü
-Gecikme
-Hata Oranı
-Çoklu kullanım(Farklı katmanlarda birden çok bulunan nöronlar unutulmamalıdır. DeGLI metodunda bu nöronlar aynı anda çalıştığı zaman hesaplanan tüketim ve donanım parametreleri katlanacaktır.)
+BRAM  
+İşlem Yükü  
+Gecikme  
+Hata Oranı  
+Çoklu kullanım(Farklı katmanlarda birden çok bulunan nöronlar unutulmamalıdır. DeGLI metodunda bu nöronlar aynı anda çalıştığı zaman hesaplanan tüketim ve donanım parametreleri katlanacaktır.)  
 
 ### F)Sonuç
 PESQ (algılanan ses kalitesi) ve STOI (anlaşılabilirlik) gibi parametreler sigmoidin hassaslığına bağlı. Bu sebeble 16 Q8.8 tabanında (-8,8) aralığı 4096 parçaya bölünecek şekilde değer alınabilir. $$\text{LSB} \approx 0.00390625 $$
