@@ -9,3 +9,7 @@ Sample'lanmis Sigmoid'in LUT'a aktarlirak sigmoidden kacilmasi mumkun mu? (arast
 
 ## **13.06.2026**  
 Can'ın araştırmasını okudum. Onu da göz önünde bulundurarak devam ediyorum.
+
+## **20.06.2026**   
+SigmoidComparison.md oluşturuldu.
+Sigmoid tasarımı ve FoM gün içinde yapılacak.
