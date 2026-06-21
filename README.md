@@ -13,3 +13,6 @@ Can'ın araştırmasını okudum. Onu da göz önünde bulundurarak devam ediyor
 ## **20.06.2026**   
 SigmoidComparison.md oluşturuldu.
 Sigmoid tasarımı ve FoM gün içinde yapılacak.
+
+2048 bitlik Simetrik LUT tasarimi yapildi ve simule edildi.  
+sigmoid_FoM klasorune yuklendi.
