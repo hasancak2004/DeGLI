@@ -16,3 +16,8 @@ Sigmoid tasarımı ve FoM gün içinde yapılacak.
 
 2048 bitlik Simetrik LUT tasarimi yapildi ve simule edildi.  
 sigmoid_FoM klasorune yuklendi.
+
+
+## **10.07.2026**  
+Kontrol + I/O + Entegrasyon Ödevi'ne başladım.  
+   -  I2S Modülü üzerinde çalışıyorum.
