@@ -1,6 +1,5 @@
-====================================================
-         NEURAL NETWORK LAYER MEMORY MAP            
-====================================================
+# NEURAL NETWORK LAYER MEMORY MAP              
+
 Layer Name:      conv1r.weight
 Shape:           (1440,)
 Total Weights:   1440
