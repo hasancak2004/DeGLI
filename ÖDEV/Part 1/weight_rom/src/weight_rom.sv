@@ -14,7 +14,7 @@ module weight_rom #(
     output reg [DATA_WIDTH-1:0]  dout
     );
     
-    localparam string HEX_FILE_PATH = "C:/YONGA/OpenHardware/HW1/WeightRom/weights.hex";
+    localparam string HEX_FILE_PATH = "weights.hex";
 
 // =====================================================
 //  BURASI DOLDURULACAK
@@ -29,7 +29,7 @@ module weight_rom #(
             memory_matrix[i] = 8'd0;
         end
         
-        $readmemh(,memory_matrix);
+        $readmemh(HEX_FILE_PATH, memory_matrix); 
     end
 
 //3) Synchronous Read Logic
