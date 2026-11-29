@@ -43,7 +43,7 @@ module SigmoidSymLut(
     //python LUT table file is uploaded to the memory from 0th to 2047th row.
     // initial => happens at t = 0 when FPGA gets power.
     initial begin
-        $readmemh("C:/YONGA/OpenHardware/sigmoid_sym_rom.mem",rom);
+        $readmemh("sigmoid_sym_rom.mem", rom);
     end 
     
     //synchron BRAM read
