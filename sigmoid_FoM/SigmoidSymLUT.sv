@@ -6,7 +6,7 @@ module SigmoidSymLut(
     input logic        rst_n,   // rst_n == 0 => reset.
     input logic [15:0] x_in,    //Q8.8 input.
     
-    output logic [7:0] y_out    //Q8.8 output(0.255).
+    output logic [7:0] y_out    //Q0.8 output(0.255).
 
     );
     
